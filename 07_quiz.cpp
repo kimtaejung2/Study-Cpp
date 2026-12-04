@@ -1,9 +1,39 @@
 #include <iostream>
 #include <string>
+#include <vector>
 
 using namespace std;
 
-void quiz_46() {}
+class Student {
+    string name;
+    int score;
+
+   public:
+    Student(string name, int score) : name{name}, score{score} {}
+    void setScore(int score) {
+        this->score = score;
+    }
+    string getName() const {
+        return name;
+    }
+    int getScore() const {
+        return score;
+    }
+};
+
+void updateScore(Student& p, int s) {
+    p.setScore(s);
+}
+
+void printStudent(Student& p) {
+    cout << p.getName() << " : " << p.getScore();
+}
+
+void quiz_46() {
+    Student student("kim", 70);
+    updateScore(student, 90);
+    printStudent(student);
+}
 
 class Point {
    private:
@@ -138,7 +168,7 @@ void quiz_50() {
 
 void quiz_51();  // 객체 내부에 동적할당된 멤버가 있을때 복사 이후에 메모리 공유 문제가 발생할 수 있음
 
-void quiz_52() {}
+void quiz_52() {}  // void message(string && s);
 
 class Bus {
     int* id;
@@ -178,7 +208,12 @@ Person::Person(Person&& p) noexcept : name{p.name}, age{p.age} {
 
 void quiz_54();  // Person class
 
-void quiz_55() {}
+void quiz_55() {
+    vector<Student> p;
+
+    p.emplace_back("Alice", 23);
+    p.emplace_back("Bob", 25);
+}
 
 int main() {
     quiz_50();
