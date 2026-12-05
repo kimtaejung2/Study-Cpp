@@ -3,9 +3,23 @@
 
 using namespace std;
 
+class Animal {};
+
+class Dog : public Animal {};
+
 void quiz_42();
 
-void quiz_43();
+class Base {
+   public:
+    void show() { cout << "Base"; }
+};
+
+class Derived : public Base {};
+
+void quiz_43() {
+    Derived d;
+    d.show();
+}
 
 class Parent {
    public:
@@ -21,7 +35,42 @@ void quiz_44() {
     Child c(10);
 }
 
-void quiz_45();
+class Member {
+    string name;
+    int totalP;
+
+   public:
+    Member(string name, int totalP) : name{name}, totalP{totalP} {}
+    string getName() {
+        return name;
+    }
+    int getTotalP() {
+        return totalP;
+    }
+};
+
+class NormalMember : public Member {
+   public:
+    NormalMember(string name, int totalP) : Member(name, totalP) {}
+    int getPoint() {
+        return getTotalP() * 0.01;
+    }
+};
+
+class VIPMember : public Member {
+   public:
+    VIPMember(string name, int totalP) : Member(name, totalP) {}
+    int getPoint() {
+        return getTotalP() * 0.05;
+    }
+};
+
+void quiz_45() {
+    NormalMember m1("Kim", 200000);
+    VIPMember m2("Lee", 200000);
+    cout << m1.getName() << " " << m1.getPoint() << endl;
+    cout << m2.getName() << " " << m2.getPoint() << endl;
+}
 
 class User {
     string name;
@@ -123,7 +172,42 @@ void quiz_48() {
     laptop.print();
 }
 
+class TouchScreen {};
+class Controller {};
+class GameMachine : public TouchScreen, public Controller {
+};
+
 void quiz_49();
+
+class Printer {
+   protected:
+    int curP;
+
+   public:
+    Printer(int curP) : curP{curP} {}
+    void print(int pages) {
+        curP += pages;
+    }
+};
+
+class Scanner {
+   protected:
+    int curSP;
+
+   public:
+    Scanner(int curSP) : curSP{curSP} {}
+    void scan(int pages) {
+        curSP += pages;
+    }
+};
+
+class MultiFunctionPrinter : public Printer, public Scanner {
+   public:
+    MultiFunctionPrinter() : Printer{0}, Scanner{0} {}
+    int getTotalPages() {
+        return curP + curSP;
+    }
+};
 
 void quiz_50();
 
