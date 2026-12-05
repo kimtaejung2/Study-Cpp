@@ -43,11 +43,20 @@ class Book {
    public:
     Book(string title, int price) : title{title}, price{price} {}
     ~Book() {}
+    friend ostream& operator<<(ostream& out, const Book& op);
 };
+
+ostream& operator<<(ostream& out, const Book& op) {
+    out << op.title << "(" << op.price << ")";
+    return out;
+}
 
 void quiz_17() {
     Book a("C++", 25000);
     Book b("Python", 20000);
+
+    cout << a << endl;
+    cout << b << endl;
 }
 
 class Distance {
@@ -162,5 +171,5 @@ void quiz_21() {
 }
 
 int main() {
-    quiz_19();
+    quiz_17();
 }
