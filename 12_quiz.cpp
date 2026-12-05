@@ -4,9 +4,39 @@
 
 using namespace std;
 
-void quiz_42();
+class A {
+   public:
+    virtual void add();
+};
 
-void quiz_43();
+class B : public A {
+   public:
+    void add() override {
+        cout << "B::add" << endl;
+    }
+};
+
+void quiz_42() {
+    B b;
+    A* p = &b;
+    p->add();
+}
+
+class Base {
+   public:
+    virtual void show() { cout << "Base"; }
+};
+
+class Derived : public Base {
+   public:
+    void show() { cout << "Derived"; }
+};
+
+void quiz_43() {
+    Derived d;
+    Base* p = &d;
+    p->show();
+}
 
 class Parent {
    public:
@@ -28,7 +58,26 @@ void quiz_44() {
     p->msg();
 }
 
-void quiz_45();
+class Message {
+   public:
+    virtual void print() {
+        cout << "Message" << endl;
+    }
+};
+
+class WarningMessage : public Message {
+   public:
+    void print() {
+        Message::print();
+        cout << "Warning" << endl;
+    }
+};
+
+void quiz_45() {
+    WarningMessage wm;
+    Message* m = &wm;
+    m->print();
+}
 
 class Character {
    public:
@@ -62,7 +111,26 @@ void quiz_46() {
     }
 }
 
-void quiz_47();
+class Shape {
+   public:
+    virtual int getArea() = 0;
+};
+
+class Rectangle : public Shape {
+    int x, y;
+
+   public:
+    Rectangle(int x, int y) : x{x}, y{y} {}
+    int getArea() {
+        return x * y;
+    }
+};
+
+void quiz_47() {
+    Rectangle r{1, 2};
+    Shape* p = &r;
+    cout << p->getArea();
+}
 
 class Product {
    protected:  // 상속관계에서만 사용 가능
@@ -97,7 +165,20 @@ void quiz_48() {
          << f.getPrice();
 }
 
-void quiz_49();
+class Parentt {
+   public:
+    virtual ~Parentt() { cout << "Parent"; }
+};
+
+class Childd : public Parentt {
+   public:
+    ~Childd() { cout << "Child"; }
+};
+
+void quiz_49() {
+    Parentt* p = new Childd();
+    delete p;
+}
 
 class Resource {
    public:
